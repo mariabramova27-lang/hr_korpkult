@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Спиральная модель развития корпоративной культуры</title>
+<style>
+  :root {
+    --bg: #f7f9fb;
+    --text: #1a1a2e;
+    --card-bg: #ffffff;
+    --shadow: 0 4px 16px rgba(0,0,0,0.07);
+    --shadow-hover: 0 8px 24px rgba(0,0,0,0.12);
+    --radius: 14px;
+    --font: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+    --beige: #A08C6C;
+    --purple: #7B68AE;
+    --red: #DC2626;
+    --blue: #2563EB;
+    --orange: #EA580C;
+    --green: #16A34A;
+    --yellow: #EAB308;
+    --turquoise: #0891B2;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 32px 16px 60px;
+    line-height: 1.5;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* === AD BACKGROUND WATERMARK === */
+  .bg-watermark {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+  }
+
+  .watermark-top {
+    text-align: center;
+    opacity: 0.04;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    user-select: none;
+  }
+
+  .watermark-bottom {
+    text-align: center;
+    opacity: 0.04;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    user-select: none;
+  }
+
+  /* === AD FLOATING BANNER === */
+  .ad-banner {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 16px 20px;
+    max-width: 280px;
+    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.35);
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.4s ease;
+    animation: slideInBanner 0.8s ease-out 1s both;
+    user-select: none;
+  }
+
+  .ad-banner:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 12px 40px rgba(102, 126, 234, 0.45);
+  }
+
+  @keyframes slideInBanner {
+    from { opacity: 0; transform: translateY(30px) scale(0.9); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .ad-banner .ad-close {
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    width: 22px;
+    height: 22px;
+    border: none;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    border-radius: 50%;
+    font-size: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    line-height: 1;
+  }
+
+  .ad-banner .ad-close:hover {
+    background: rgba(255,255,255,0.35);
+  }
+
+  .ad-banner .ad-icon {
+    font-size: 28px;
+    margin-bottom: 6px;
+  }
+
+  .ad-banner .ad-name {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  .ad-banner .ad-title {
+    font-size: 11px;
+    opacity: 0.85;
+    margin-bottom: 8px;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .ad-banner .ad-desc {
+    font-size: 12px;
+    opacity: 0.9;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  .ad-banner .ad-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.2);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    color: #fff;
+    transition: background 0.2s;
+  }
+
+  .ad-banner .ad-phone:hover {
+    background: rgba(255,255,255,0.35);
+  }
+
+  /* === AD TOP STRIP === */
+  .ad-strip {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto 24px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 50%, #667eea 100%);
+    background-size: 200% 100%;
+    animation: shimmerStrip 4s linear infinite;
+    border-radius: 12px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 4px 16px rgba(102, 126, 234, 0.2);
+    position: relative;
+    z-index: 5;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  @keyframes shimmerStrip {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  .ad-strip a {
+    color: #fff;
+    text-decoration: none;
+    background: rgba(255,255,255,0.25);
+    padding: 3px 12px;
+    border-radius: 6px;
+    font-weight: 700;
+    transition: background 0.2s;
+  }
+
+  .ad-strip a:hover {
+    background: rgba(255,255,255,0.4);
+  }
+
+  .ad-strip .strip-icon {
+    font-size: 18px;
+  }
+
+  /* === CONTAINER === */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* === HEADER === */
+  .header {
+    text-align: center;
+    margin-bottom: 40px;
+  }
+
+  .header h1 {
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+
+  .header .subtitle {
+    font-size: clamp(0.85rem, 2vw, 1rem);
+    color: #555;
+    font-weight: 400;
+  }
+
+  .header .subtitle .current { color: var(--red); font-weight: 700; }
+  .header .subtitle .target { color: var(--blue); font-weight: 700; }
+
+  /* === SPIRAL CONTAINER === */
+  .spiral-wrapper {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto 40px;
+    padding: 40px 20px 20px;
+  }
+
+  .spiral-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .spiral-path {
+    fill: none;
+    stroke: #d1d5db;
+    stroke-width: 3;
+    stroke-dasharray: 8 6;
+  }
+
+  .spiral-path-arrow {
+    fill: none;
+    stroke: url(#arrowGrad);
+    stroke-width: 4;
+    stroke-dasharray: 12 6;
+    animation: dashMove 1s linear infinite;
+    filter: drop-shadow(0 0 4px rgba(37, 99, 235, 0.3));
+  }
+
+  @keyframes dashMove {
+    to { stroke-dashoffset: -18; }
+  }
+
+  .arrow-label {
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--blue);
+  }
+
+  /* === NODES === */
+  .nodes-container {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    row-gap: 60px;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 768px) {
+    .nodes-container {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      row-gap: 50px;
+    }
+    .spiral-wrapper { padding: 30px 10px 10px; }
+    .ad-banner { bottom: 12px; right: 12px; max-width: 240px; padding: 14px 16px; }
+    .ad-strip { margin: 0 8px 20px; font-size: 11px; padding: 8px 12px; }
+  }
+
+  .node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+    position: relative;
+  }
+
+  .node:hover, .node:focus {
+    transform: scale(1.08);
+    outline: none;
+  }
+
+  .node-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    line-height: 1.15;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+    position: relative;
+    padding: 4px;
+    user-select: none;
+  }
+
+  .node:hover .node-circle, .node:focus .node-circle {
+    box-shadow: var(--shadow-hover);
+  }
+
+  .node-label {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    color: #444;
+    max-width: 100px;
+  }
+
+  .node-sublabel {
+    font-size: 10px;
+    font-weight: 400;
+    color: #888;
+    margin-top: 2px;
+  }
+
+  .node.is-current .node-circle {
+    animation: pulse 2s ease-in-out infinite;
+    border: 3px solid rgba(220, 38, 38, 0.4);
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35), var(--shadow); }
+    50% { box-shadow: 0 0 0 10px rgba(220, 38, 38, 0), var(--shadow-hover); }
+  }
+
+  .node.is-current::after {
+    content: "Текущий";
+    position: absolute;
+    top: -8px;
+    right: -4px;
+    background: var(--red);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .node.is-target .node-circle {
+    border: 3px solid rgba(37, 99, 235, 0.4);
+  }
+
+  .node.is-target::after {
+    content: "Целевой";
+    position: absolute;
+    top: -8px;
+    right: -4px;
+    background: var(--blue);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .node.active .node-circle {
+    transform: scale(1.12);
+    box-shadow: var(--shadow-hover), 0 0 0 4px rgba(0,0,0,0.08);
+  }
+
+  /* === INFO PANEL === */
+  .info-panel {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px 24px;
+    margin-top: 12px;
+    min-height: 180px;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    opacity: 0;
+    transform: translateY(12px);
+    pointer-events: none;
+  }
+
+  .info-panel.visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .info-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .info-color-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+
+  .info-panel-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+  }
+
+  .info-panel-subtitle {
+    font-size: 0.9rem;
+    color: #666;
+    font-weight: 400;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 640px) {
+    .info-grid { grid-template-columns: 1fr; }
+    .info-panel { padding: 20px 16px; }
+  }
+
+  .info-section-title {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #eee;
+  }
+
+  .info-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .info-list li {
+    padding: 6px 0 6px 20px;
+    position: relative;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #333;
+  }
+
+  .info-list li::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 12px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+
+  .info-list.char li::before { background: var(--list-dot); }
+  .info-list.rec li::before { background: #6b7280; border-radius: 2px; width: 10px; height: 3px; top: 13px; }
+
+  .info-list.char.beige li::before { background: var(--beige); }
+  .info-list.char.purple li::before { background: var(--purple); }
+  .info-list.char.red li::before { background: var(--red); }
+  .info-list.char.blue li::before { background: var(--blue); }
+  .info-list.char.orange li::before { background: var(--orange); }
+  .info-list.char.green li::before { background: var(--green); }
+  .info-list.char.yellow li::before { background: var(--yellow); }
+  .info-list.char.turquoise li::before { background: var(--turquoise); }
+
+  /* === LEGEND === */
+  .legend {
+    text-align: center;
+    margin-top: 36px;
+    font-size: 0.85rem;
+    color: #888;
+  }
+
+  .legend span {
+    display: inline-block;
+    background: #fff;
+    padding: 8px 18px;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  /* === LEVEL COLORS === */
+  .node[data-level="beige"] .node-circle { background: var(--beige); }
+  .node[data-level="purple"] .node-circle { background: var(--purple); }
+  .node[data-level="red"] .node-circle { background: var(--red); }
+  .node[data-level="blue"] .node-circle { background: var(--blue); }
+  .node[data-level="orange"] .node-circle { background: var(--orange); }
+  .node[data-level="green"] .node-circle { background: var(--green); }
+  .node[data-level="yellow"] .node-circle { background: var(--yellow); color: #1a1a2e; }
+  .node[data-level="turquoise"] .node-circle { background: var(--turquoise); }
+</style>
+</head>
+<body>
+
+<!-- Background Watermark -->
+<div class="bg-watermark">
+  <div class="watermark-top">Корпоративное обучение · HR-консалтинг · Мария Абрамова · 8 (910) 749-50-05</div>
+  <div class="watermark-bottom">Дипломированный HR-менеджер · Развитие корпоративной культуры</div>
+</div>
+
+<!-- Top Advertising Strip -->
+<div class="ad-strip">
+  <span class="strip-icon">🎓</span>
+  <span>Корпоративное обучение и развитие HR-стратегий</span>
+  <span>—</span>
+  <span>Мария Абрамова, дипломированный HR-менеджер</span>
+  <span>·</span>
+  <a href="tel:89107495005">📞 8 (910) 749-50-05</a>
+</div>
+
+<div class="container">
+  <header class="header">
+    <h1>Спиральная модель развития корпоративной культуры</h1>
+    <p class="subtitle">
+      Текущий уровень: <span class="current">КРАСНЫЙ</span> | 
+      Целевой уровень: <span class="target">СИНИЙ</span> (стрелка роста)
+    </p>
+  </header>
+
+  <!-- Spiral Visualization -->
+  <div class="spiral-wrapper">
+    <svg class="spiral-svg" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid meet" id="spiralSvg">
+      <defs>
+        <linearGradient id="arrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#DC2626" />
+          <stop offset="100%" stop-color="#2563EB" />
+        </linearGradient>
+        <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+          <polygon points="0 0, 10 3.5, 0 7" fill="#2563EB" />
+        </marker>
+      </defs>
+      <path class="spiral-path" d="M 100 420 C 200 420, 250 340, 350 340 C 450 340, 500 260, 600 260 C 700 260, 650 180, 550 180 C 450 180, 400 100, 300 100 C 200 100, 150 60, 250 60" />
+      <path class="spiral-path-arrow" d="M 350 340 C 450 340, 500 260, 600 260" marker-end="url(#arrowhead)" />
+      <text class="arrow-label" x="480" y="285" text-anchor="middle" dominant-baseline="middle">Траектория развития →</text>
+    </svg>
+
+    <div class="nodes-container" id="nodesContainer">
+      <div class="node" data-level="beige" tabindex="0" role="button" aria-label="Бежевый уровень">
+        <div class="node-circle">1</div>
+        <div class="node-label">Бежевый</div>
+        <div class="node-sublabel">Выживание</div>
+      </div>
+      <div class="node" data-level="purple" tabindex="0" role="button" aria-label="Фиолетовый уровень">
+        <div class="node-circle">2</div>
+        <div class="node-label">Фиолетовый</div>
+        <div class="node-sublabel">Родоплеменной</div>
+      </div>
+      <div class="node is-current" data-level="red" tabindex="0" role="button" aria-label="Красный уровень">
+        <div class="node-circle">3</div>
+        <div class="node-label">Красный</div>
+        <div class="node-sublabel">Сила / Авторитет</div>
+      </div>
+      <div class="node is-target" data-level="blue" tabindex="0" role="button" aria-label="Синий уровень">
+        <div class="node-circle">4</div>
+        <div class="node-label">Синий</div>
+        <div class="node-sublabel">Порядок</div>
+      </div>
+      <div class="node" data-level="orange" tabindex="0" role="button" aria-label="Оранжевый уровень">
+        <div class="node-circle">5</div>
+        <div class="node-label">Оранжевый</div>
+        <div class="node-sublabel">Успех</div>
+      </div>
+      <div class="node" data-level="green" tabindex="0" role="button" aria-label="Зелёный уровень">
+        <div class="node-circle">6</div>
+        <div class="node-label">Зелёный</div>
+        <div class="node-sublabel">Гармония</div>
+      </div>
+      <div class="node" data-level="yellow" tabindex="0" role="button" aria-label="Жёлтый уровень">
+        <div class="node-circle">7</div>
+        <div class="node-label">Жёлтый</div>
+        <div class="node-sublabel">Гибкость</div>
+      </div>
+      <div class="node" data-level="turquoise" tabindex="0" role="button" aria-label="Бирюзовый уровень">
+        <div class="node-circle">8</div>
+        <div class="node-label">Бирюзовый</div>
+        <div class="node-sublabel">Системность</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Panel -->
+  <div class="info-panel" id="infoPanel" role="region" aria-live="polite" aria-label="Информация об уровне">
+    <div id="infoContent"></div>
+  </div>
+
+  <div class="legend">
+    <span>👆 Нажмите на любой уровень, чтобы увидеть характеристики и рекомендации для HR и L&D</span>
+  </div>
+</div>
+
+<!-- Floating Ad Banner -->
+<div class="ad-banner" id="adBanner">
+  <button class="ad-close" id="adClose" aria-label="Закрыть">✕</button>
+  <div class="ad-icon">🎯</div>
+  <div class="ad-name">Мария Абрамова</div>
+  <div class="ad-title">Дипломированный HR-менеджер</div>
+  <div class="ad-desc">
+    Корпоративное обучение, развитие культуры, HR-консалтинг и педдизайн. Помогаю компаниям расти!
+  </div>
+  <a class="ad-phone" href="tel:89107495005">📞 8 (910) 749-50-05</a>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  const data = {
+    beige: {
+      title: 'Бежевый уровень',
+      subtitle: 'Выживание, инстинкты',
+      color: '#A08C6C',
+      chars: [
+        'Фокус на базовых потребностях: еда, безопасность, тепло.',
+        'Отсутствие системного мышления — реактивное поведение.',
+        'Минимальная коммуникация, действия на уровне рефлексов.',
+        'Нет долгосрочных целей; горизонт планирования — «сейчас».'
+      ],
+      recs: [
+        'Провести аудит базовых условий труда и безопасности.',
+        'Использовать бихевиоральные методы: чёткие инструкции, немедленная обратная связь.',
+        'Ввести простые визуальные стандарты (чек-листы, знаки).',
+        'Переход к фиолетовому: ритуалы безопасности, групповые нормы.'
+      ]
+    },
+    purple: {
+      title: 'Фиолетовый уровень',
+      subtitle: 'Родоплеменной, традиции',
+      color: '#7B68AE',
+      chars: [
+        'Лояльность к «своим», клановость, сильная групповая идентичность.',
+        'Принятие решений через традиции и авторитет старейшин.',
+        'Сопротивление внешним изменениям; «мы всегда так делали».',
+        'Эмоциональная привязанность к коллективу преобладает над эффективностью.'
+      ],
+      recs: [
+        'Вовлекать неформальных лидеров как агентов изменений.',
+        'Использовать ритуалы и символы для закрепления новых практик.',
+        'Не разрушать традиции — трансформировать их через нарративы.',
+        'Переход к красному: чёткие правила с последствиями, видимые лидеры.'
+      ]
+    },
+    red: {
+      title: 'Красный уровень',
+      subtitle: 'Сила, авторитет, импульс',
+      color: '#DC2626',
+      chars: [
+        'Власть через силу и личный авторитет; «кто сильнее — тот прав».',
+        'Конфликты как норма; решения принимаются директивно и импульсивно.',
+        'Личная преданность руководителю важнее процедур и стандартов.',
+        'Страх санкций — основной мотиватор; нет доверия к системе.'
+      ],
+      recs: [
+        'Внедрять чёткие внешние правила и бихевиоральные санкции (бихевиоризм).',
+        'Использовать инструктажи по безопасности и статусные ритуалы.',
+        'Не требовать эмпатии — дать понятные KPI и границы ответственности.',
+        'Переход к синему: регулярные ретроспективы нарушений, визуализация процессов, прозрачные регламенты.'
+      ]
+    },
+    blue: {
+      title: 'Синий уровень',
+      subtitle: 'Порядок, регламенты, предсказуемость',
+      color: '#2563EB',
+      chars: [
+        'Культ правил, процедур и стандартов; «так принято».',
+        'Иерархия и ролевая структура; предсказуемость ценится выше гибкости.',
+        'Долгосрочное планирование, стабильность, контроль.',
+        'Риск: бюрократия, сопротивление инновациям, «синий паралич».'
+      ],
+      recs: [
+        'Обучать через case studies и процедурные тренажёры.',
+        'Внедрять систему KPI с прозрачными метриками и регулярной отчётностью.',
+        'Развивать навыки процессного управления (BPM, Lean).',
+        'Переход к оранжевому: внедрить элементы конкуренции и индивидуальной результативности.'
+      ]
+    },
+    orange: {
+      title: 'Оранжевый уровень',
+      subtitle: 'Успех, конкуренция, результат',
+      color: '#EA580C',
+      chars: [
+        'Фокус на результативность, конкурентоспособность, рост.',
+        'Индивидуальные KPI, бонусы, рейтинги — главные мотиваторы.',
+        'Инновации и стратегическое мышление поощряются.',
+        'Риск: выгорание, токсичная конкуренция, потеря командного духа.'
+      ],
+      recs: [
+        'Использовать геймификацию и рейтинговые системы обучения.',
+        'Проектное обучение с привязкой к бизнес-результатам.',
+        'Развивать навыки стратегического мышления и управления изменениями.',
+        'Переход к зелёному: командные KPI, коучинг, развитие эмоционального интеллекта.'
+      ]
+    },
+    green: {
+      title: 'Зелёный уровень',
+      subtitle: 'Гармония, общность, консенсус',
+      color: '#16A34A',
+      chars: [
+        'Ценность отношений, инклюзивность, равенство, забота о благополучии.',
+        'Решения через консенсус; горизонтальные связи важнее вертикальных.',
+        'Развитие через коучинг, фасилитацию, групповую рефлексию.',
+        'Риск: «паралич консенсуса», избегание жёстких решений.'
+      ],
+      recs: [
+        'Применять фасилитацию, peer-to-peer обучение, circle-сессии.',
+        'Развивать навыки эмоционального интеллекта и ненасильственного общения.',
+        'Внедрять практики осознанности и профилактики выгорания.',
+        'Переход к жёлтому: обучение системному мышлению и работе с парадоксами.'
+      ]
+    },
+    yellow: {
+      title: 'Жёлтый уровень',
+      subtitle: 'Гибкость, интеграция, системность',
+      color: '#EAB308',
+      chars: [
+        'Способность работать с противоречиями и парадоксами.',
+        'Интеграция разных подходов; ситуативное лидерство.',
+        'Фокус на развитии потенциала, а не на исправлении дефицитов.',
+        'Самоорганизующиеся команды, адаптивность, непрерывное обучение.'
+      ],
+      recs: [
+        'Использовать action learning, дизайн-мышление, системные симуляции.',
+        'Развивать метакогнитивные навыки: рефлексия, работа с ментальными моделями.',
+        'Создавать кросс-функциональные лаборатории и сообщества практики.',
+        'Переход к бирюзовому: холакратия, самоуправление, экосистемное мышление.'
+      ]
+    },
+    turquoise: {
+      title: 'Бирюзовый уровень',
+      subtitle: 'Жизнь как система, холизм',
+      color: '#0891B2',
+      chars: [
+        'Организация как живая экосистема; фокус на глобальном и долгосрочном.',
+        'Самоуправление, распределённое лидерство, холакратия.',
+        'Интеграция бизнеса, общества и экологии; triple bottom line.',
+        'Редок в чистом виде; чаще встречается как элемент гибридных моделей.'
+      ],
+      recs: [
+        'Создавать условия для самоорганизации: минимальные спецификации, максимум автономии.',
+        'Обучать через системное моделирование и работу с будущим (foresight).',
+        'Развивать экологическое и социальное мышление в стратегическом планировании.',
+        'Поддерживать культуру непрерывного обучения на уровне всей экосистемы.'
+      ]
+    }
+  };
+
+  const panel = document.getElementById('infoPanel');
+  const content = document.getElementById('infoContent');
+  const nodes = document.querySelectorAll('.node');
+
+  let activeNode = null;
+
+  function renderInfo(levelKey) {
+    const d = data[levelKey];
+    if (!d) return;
+
+    content.innerHTML = `
+      <div class="info-panel-header">
+        <div class="info-color-dot" style="background:${d.color};"></div>
+        <div>
+          <div class="info-panel-title">${d.title}</div>
+          <div class="info-panel-subtitle">${d.subtitle}</div>
+        </div>
+      </div>
+      <div class="info-grid">
+        <div>
+          <div class="info-section-title" style="color:${d.color};">Характеристики культуры</div>
+          <ul class="info-list char ${levelKey}">
+            ${d.chars.map(c => `<li>${c}</li>`).join('')}
+          </ul>
+        </div>
+        <div>
+          <div class="info-section-title" style="color:${d.color};">Рекомендации для HR и L&D</div>
+          <ul class="info-list rec">
+            ${d.recs.map(r => `<li>${r}</li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    `;
+
+    panel.classList.add('visible');
+
+    setTimeout(() => {
+      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 100);
+  }
+
+  function activateNode(nodeEl) {
+    if (activeNode && activeNode !== nodeEl) {
+      activeNode.classList.remove('active');
+    }
+    nodeEl.classList.add('active');
+    activeNode = nodeEl;
+    renderInfo(nodeEl.dataset.level);
+  }
+
+  nodes.forEach(node => {
+    node.addEventListener('click', () => activateNode(node));
+    node.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        activateNode(node);
+      }
+    });
+  });
+
+  // Ad banner close
+  const adBanner = document.getElementById('adBanner');
+  const adClose = document.getElementById('adClose');
+  adClose.addEventListener('click', (e) => {
+    e.stopPropagation();
+    adBanner.style.opacity = '0';
+    adBanner.style.transform = 'translateY(30px) scale(0.9)';
+    setTimeout(() => { adBanner.style.display = 'none'; }, 400);
+  });
+
+})();
+</script>
+
+</body>
+</html>
+
